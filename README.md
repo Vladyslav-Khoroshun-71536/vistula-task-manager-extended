@@ -19,7 +19,7 @@ Then open `http://localhost:8080`. Gradle copies the HTML, CSS and JavaScript fi
 
 ### Run the complete app with Docker Compose
 
-The root `.env` file must define `DATABASE_URL` (the existing `.env.example` shows the format). Start the Java API and its bundled frontend with:
+The root `.env` file must define `DATABASE_URL` and the database password (`POSTGRES_PASSWORD`, or `NEON_DATABASE_PASSWORD`). For a JDBC URL without credentials, also set `NEON_DATABASE_USER`. The `.env.example` shows the names. Start the Java API and its bundled frontend with:
 
 ```sh
 docker compose up --build
@@ -27,7 +27,7 @@ docker compose up --build
 
 Open `http://localhost:8080`. Stop it with `Ctrl+C`, or run `docker compose down`. The Java container reads the database URL from the host `.env`; `.dockerignore` keeps that file out of the image.
 
-By default the Java container connects to the configured Neon database. An optional local PostgreSQL container is available with `docker compose --profile local-db up --build`; set `DATABASE_URL` in `.env` to `postgresql://taskmanager:local-only-change-me@postgres:5432/taskmanager` (or provide matching `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_DB`).
+The Java container passes `NEON_DATABASE_USER` and `NEON_DATABASE_PASSWORD` into Spring's PostgreSQL connection. If `DATABASE_URL` is a standard `postgresql://user:password@host/db` URI, Java reads the credentials from it. If it is a JDBC URL without credentials, provide the username and password separately in `.env`.
 
 ## Neon through Vercel
 

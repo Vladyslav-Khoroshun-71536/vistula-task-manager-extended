@@ -25,8 +25,8 @@ public class NeonDataSourceConfiguration {
         if (url.startsWith("postgres://") || url.startsWith("postgresql://")) {
             URI uri = URI.create(url);
             String[] credentials = uri.getUserInfo() == null ? new String[0] : uri.getUserInfo().split(":", 2);
-            if (username.isBlank() && credentials.length > 0) username = decode(credentials[0]);
-            if (password.isBlank() && credentials.length > 1) password = decode(credentials[1]);
+            if (credentials.length > 0) username = decode(credentials[0]);
+            if (credentials.length > 1) password = decode(credentials[1]);
             String path = uri.getRawPath() == null ? "" : uri.getRawPath();
             String query = uri.getRawQuery() == null ? "" : "?" + uri.getRawQuery();
             url = "jdbc:postgresql://" + uri.getHost() + (uri.getPort() < 0 ? "" : ":" + uri.getPort()) + path + query;
