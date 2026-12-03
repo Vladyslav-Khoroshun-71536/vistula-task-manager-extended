@@ -6,7 +6,7 @@ plugins {
 
 group = 'dev.coffeedev'
 version = '0.0.1-SNAPSHOT'
-description = 'Vistula task manager REST API with Neon PostgreSQL'
+description = 'Vistula task manager REST API with PostgreSQL'
 
 java {
 	toolchain {

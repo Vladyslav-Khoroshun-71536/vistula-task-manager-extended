@@ -28,7 +28,7 @@ function renderTasks() {
 }
 async function load() {
   try { const [categories, tasks] = await Promise.all([api('/categories'), api('/tasks')]); state.categories = categories; state.tasks = tasks; renderCategories(); renderTasks(); }
-  catch (error) { $('#task-list').innerHTML = `<div class="error-state"><h3>Could not load your workspace</h3><p>${escapeHtml(error.message)}. Add <code>DATABASE_URL</code> to the Vercel project settings and run <code>database.sql</code> in Neon.</p><button class="secondary-button" onclick="location.reload()">Try again</button></div>`; }
+  catch (error) { $('#task-list').innerHTML = `<div class="error-state"><h3>Could not load your workspace</h3><p>${escapeHtml(error.message)}. Check your PostgreSQL connection settings and make sure the database is running.</p><button class="secondary-button" onclick="location.reload()">Try again</button></div>`; }
 }
 function openTask(task) { $('#task-form').reset(); $('#task-id').value = task?.id ?? ''; $('#task-title').value = task?.title ?? ''; $('#task-description').value = task?.description ?? ''; $('#task-category').value = task?.category_id ?? ''; $('#task-modal-title').textContent = task ? 'Edit task' : 'Create a task'; $('#task-dialog').showModal(); }
 function bind() {

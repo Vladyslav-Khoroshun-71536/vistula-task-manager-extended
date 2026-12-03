@@ -4,10 +4,13 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: jakoob0-task-manager
+    depends_on:
+      postgres:
+        condition: service_healthy
     environment:
-      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in the project .env file}
-      NEON_DATABASE_USER: ${NEON_DATABASE_USER:-jajakoob}
-      NEON_DATABASE_PASSWORD: ${NEON_DATABASE_PASSWORD:-${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:-jdbc:postgresql://postgres:5432/${POSTGRES_DB:-jajakoob}}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-jajakoob}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       PORT: 8080
     ports:
       - "8080:8080"
@@ -16,17 +19,22 @@ services:
       - jajakoob_net
 
   postgres:
-    profiles: ["local-db"]
     image: postgres:15
     container_name: jakoob0-postgres
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      POSTGRES_USER: jajakoob
-      POSTGRES_DB: jajakoob
+      POSTGRES_USER: ${POSTGRES_USER:-jajakoob}
+      POSTGRES_DB: ${POSTGRES_DB:-jajakoob}
     volumes:
       - task_manager_data:/var/lib/postgresql/data
+      - ./database.sql:/docker-entrypoint-initdb.d/init.sql:ro
     ports:
       - "5410:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-jajakoob} -d ${POSTGRES_DB:-jajakoob}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
     restart: unless-stopped
     networks:
       - jajakoob_net

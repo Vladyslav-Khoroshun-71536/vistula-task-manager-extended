@@ -1,4 +1,4 @@
 {
   "apiBaseUrl": "/api/v1",
-  "databaseProvider": "Neon PostgreSQL"
+  "databaseProvider": "PostgreSQL"
 }

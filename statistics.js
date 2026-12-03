@@ -11,7 +11,7 @@ async function refreshStatistics() {
     $('#stat-percent').textContent = `${tasks.length ? Math.round(completed / tasks.length * 100) : 0}%`;
     $('#category-stats').innerHTML = categories.length ? categories.map((category, i) => { const count = tasks.filter((task) => String(task.category_id) === String(category.id)).length; const ratio = tasks.length ? Math.round(count / tasks.length * 100) : 0; return `<div class="stats-category-row"><span class="category-dot dot-${i % 5}"></span><span>${String(category.name).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</span><div class="stat-progress"><span style="width:${ratio}%"></span></div><strong>${count}</strong></div>`; }).join('') : '<p class="stats-empty">No categories created yet.</p>';
     $('#updated-at').textContent = `Updated ${new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date())}`;
-  } catch (error) { $('#category-stats').textContent = `${error.message}. Check DATABASE_URL and run database.sql in Neon.`; }
+  } catch (error) { $('#category-stats').textContent = `${error.message}. Check your PostgreSQL connection settings and make sure the database is running.`; }
   finally { button.disabled = false; button.textContent = '↻ Refresh Statistics'; }
 }
 async function startStatistics() {

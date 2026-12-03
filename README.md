@@ -1,17 +1,21 @@
 # Vistula Task Manager Extended
 
-Task manager with a **Java 21 / Spring Boot REST API**, PostgreSQL persistence, and a responsive HTML/CSS/JavaScript frontend. The backend supports Neon PostgreSQL, including the `DATABASE_URL` format commonly provided by Neon integrations in Vercel.
+Task manager with a **Java 21 / Spring Boot REST API**, PostgreSQL persistence, and a responsive HTML/CSS/JavaScript frontend.
 
 ## Run locally
 
-Requirements: JDK 21 and PostgreSQL (Neon works as well).
+Requirements: JDK 21 and PostgreSQL.
 
-1. Run [`database.sql`](database.sql) against your Neon database, or let Hibernate create/update the schema on an empty database.
-2. Set `DATABASE_URL` to the Neon connection URI. You can copy [`.env.example`](.env.example) as a reminder, but Spring Boot does not load `.env` automatically; set the environment variable in your terminal or IDE.
+1. Create a PostgreSQL database (for example `jajakoob`) and optionally run [`database.sql`](database.sql) against it (Hibernate also creates/updates the schema automatically on startup).
+2. Set the PostgreSQL environment variables (`POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`) or standard Spring Boot datasource variables (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`). See [`.env.example`](.env.example).
 3. Start Spring Boot:
 
 ```powershell
-$env:DATABASE_URL = 'postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require'
+$env:POSTGRES_HOST = 'localhost'
+$env:POSTGRES_PORT = '5432'
+$env:POSTGRES_DB = 'jajakoob'
+$env:POSTGRES_USER = 'jajakoob'
+$env:POSTGRES_PASSWORD = 'your_password'
 ./gradlew.bat bootRun
 ```
 
@@ -19,21 +23,19 @@ Then open `http://localhost:8080`. Gradle copies the HTML, CSS and JavaScript fi
 
 ### Run the complete app with Docker Compose
 
-The root `.env` file must define `DATABASE_URL` and the database password (`POSTGRES_PASSWORD`, or `NEON_DATABASE_PASSWORD`). For a JDBC URL without credentials, also set `NEON_DATABASE_USER`. The `.env.example` shows the names. Start the Java API and its bundled frontend with:
+Create a `.env` file in the project root (see [`.env.example`](.env.example)) with at least `POSTGRES_PASSWORD` (and optionally `POSTGRES_USER`, `POSTGRES_DB`, or `SPRING_DATASOURCE_URL` if connecting to an external PostgreSQL server). Start both PostgreSQL and the Java API with:
 
 ```sh
 docker compose up --build
 ```
 
-Open `http://localhost:8080`. Stop it with `Ctrl+C`, or run `docker compose down`. The Java container reads the database URL from the host `.env`; `.dockerignore` keeps that file out of the image.
+Open `http://localhost:8080`. Stop it with `Ctrl+C`, or run `docker compose down`. The `postgres` container initializes the schema and default categories from [`database.sql`](database.sql) on first startup, and `.dockerignore` keeps `.env` out of the image.
 
-The Java container passes `NEON_DATABASE_USER` and `NEON_DATABASE_PASSWORD` into Spring's PostgreSQL connection. If `DATABASE_URL` is a standard `postgresql://user:password@host/db` URI, Java reads the credentials from it. If it is a JDBC URL without credentials, provide the username and password separately in `.env`.
+## Deployment
 
-## Neon through Vercel
+The task API is a Java Spring Boot application backed by PostgreSQL. For a separate frontend/API deployment, change `apiBaseUrl` in [`config.json`](config.json) to the Java API base URL (for example `https://your-java-api.example.com/api/v1`) and allow the frontend's origin in `CORS_ALLOWED_ORIGINS` on the Java server.
 
-Neon is the PostgreSQL database; the task API itself is Java and must run on a Java-compatible host. If you connect Neon to a Vercel project, use the generated `DATABASE_URL` value as an environment variable on the Java API host as well. Vercel can host the static frontend, but it does not run this Spring Boot API. For a separate frontend/API deployment, change `apiBaseUrl` in [`config.json`](config.json) to the Java API base URL (for example `https://your-java-api.example.com/api/v1`) and allow the frontend's origin in `CORS_ALLOWED_ORIGINS` on the Java server.
-
-The Neon database URL is read only by Java server configuration and is never included in frontend assets. Do not commit credentials.
+Database credentials are read only by Java server configuration and are never included in frontend assets. Do not commit `.env` or credentials.
 
 ## Database structure
 
