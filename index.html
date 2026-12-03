@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb"><title>Taskflow — Team task manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">✓</span><span>taskflow<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav"><a class="nav-link active" href="/"><span>▦</span> My tasks</a><a class="nav-link" href="statistics.html"><span>▤</span> Statistics</a></nav>
+      <div class="side-heading">YOUR CATEGORIES <button id="add-category-open" class="icon-button" aria-label="Add category">+</button></div>
+      <div id="category-list" class="category-list"></div>
+      <div class="sidebar-bottom"><div class="avatar">TM</div><div><strong>Team workspace</strong><small>Personal board</small></div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> My tasks</div><a class="top-link" href="statistics.html">View statistics <span>↗</span></a></header>
+      <section class="page-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>My tasks<span class="heading-period">.</span></h1><p class="subtitle">Stay focused. Get things done.</p></div><div class="date-chip"><span class="date-icon">◷</span><span id="today-label"></span></div></section>
+      <section class="summary-row"><div class="summary-card"><div class="summary-icon purple">▦</div><div><span class="summary-label">Total tasks</span><strong id="total-count">—</strong></div></div><div class="summary-card"><div class="summary-icon green">✓</div><div><span class="summary-label">Completed</span><strong id="done-count">—</strong></div></div><div class="summary-card"><div class="summary-icon amber">◷</div><div><span class="summary-label">In progress</span><strong id="open-count">—</strong></div></div></section>
+      <section class="tasks-panel">
+        <div class="panel-header"><div><h2>All tasks <span id="visible-count" class="count-pill">0</span></h2><p>Manage your tasks and keep your day on track.</p></div><button id="new-task-open" class="primary-button"><span>+</span> New task</button></div>
+        <div class="toolbar"><div class="tabs" role="group" aria-label="Filter by status"><button class="tab active" data-status="all">All tasks</button><button class="tab" data-status="false">To do</button><button class="tab" data-status="true">Completed</button></div><label class="filter-select"><span>◉</span><select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option></select><b>⌄</b></label></div>
+        <div id="task-list" class="task-list"><div class="loading-state">Loading your tasks<span class="loading-dots">...</span></div></div>
+        <div class="panel-footer"><span id="footer-count">Loading tasks</span><a href="statistics.html">See your progress <span>→</span></a></div>
+      </section>
+      <footer class="app-footer">Made for a more focused day <span>✳</span></footer>
+    </main>
+  </div>
+  <dialog id="task-dialog" class="modal"><form id="task-form"><div class="modal-top"><div><div class="eyebrow">TASK DETAILS</div><h2 id="task-modal-title">Create a task</h2></div><button type="button" class="icon-button close-modal" aria-label="Close">×</button></div><input id="task-id" type="hidden"><label>Task name<input id="task-title" maxlength="180" required placeholder="e.g. Prepare project presentation"></label><label>Description <span class="optional">(optional)</span><textarea id="task-description" rows="3" placeholder="Add a few details..."></textarea></label><label>Category<select id="task-category"><option value="">No category</option></select></label><div class="modal-actions"><button type="button" class="secondary-button close-modal">Cancel</button><button class="primary-button" type="submit">Save task</button></div></form></dialog>
+  <dialog id="category-dialog" class="modal"><form id="category-form"><div class="modal-top"><div><div class="eyebrow">ORGANIZE YOUR WORK</div><h2>New category</h2></div><button type="button" class="icon-button close-modal" aria-label="Close">×</button></div><label>Category name<input id="category-name" maxlength="80" required placeholder="e.g. Team project"></label><div class="modal-actions"><button type="button" class="secondary-button close-modal">Cancel</button><button class="primary-button" type="submit">Add category</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div><script src="app.js" defer></script>
+</body>
+</html>
