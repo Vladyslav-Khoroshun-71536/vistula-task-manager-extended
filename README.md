@@ -78,4 +78,4 @@ The Java response includes `category_id` and `category_name`. CORS origins can b
 - Student ID: **71536**
 - Partner student ID: **73705**
 - Repository: https://github.com/Vladyslav-Khoroshun-71536/vistula-task-manager-extended
-- Partner repository: https://github.com/Wonkiest29/vistula-task-manager-extended
+- Partner repository: https://github.com/Wonkiest29/attc
