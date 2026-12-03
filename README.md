@@ -75,9 +75,7 @@ The Java response includes `category_id` and `category_name`. CORS origins can b
 - `/` — task CRUD, categories, and filters.
 - `/statistics.html` — live totals, completion percentage, and tasks per category.
 - `/info.json` — public application information.
-- Student ID: **REPLACE_WITH_STUDENT_ID**
-- Deployed application: **Add your deployed URL**
-- Merged PR (statistics page): **Add GitHub PR URL**
-- Merged PR (partner repository contribution): **Add GitHub PR URL**
-
-Replace the student ID placeholders and add real deployment and Pull Request links before submission.
+- Student ID: **71536**
+- Partner student ID: **73705**
+- Repository: https://github.com/Vladyslav-Khoroshun-71536/vistula-task-manager-extended
+- Partner repository: https://github.com/Wonkiest29/vistula-task-manager-extended
